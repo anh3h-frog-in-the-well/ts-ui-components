@@ -1,0 +1,59 @@
+{
+  "name": "ts-ui-components",
+  "version": "0.1.0",
+  "description": "Reusable typescript React components styled with Tailwind CSS.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": [
+    "./dist/styles.css"
+  ],
+  "scripts": {
+    "dev": "next dev",
+    "build": "tsup && tailwindcss -i ./src/styles.css -o ./dist/styles.css --minify",
+    "build:showcase": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepack": "npm run build"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "@tailwindcss/turbopack": "^4",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^22.20.5",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^6.3.0",
+    "babel-plugin-react-compiler": "1.0.0",
+    "eslint": "^10.9.1",
+    "eslint-config-next": "16.4.2",
+    "jsdom": "^31.0.1",
+    "next": "16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4",
+    "tsup": "^9.0.0",
+    "typescript": "^5",
+    "vitest": "^5.1.0"
+  }
+}
